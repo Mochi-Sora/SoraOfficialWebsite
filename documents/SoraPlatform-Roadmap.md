@@ -11,7 +11,7 @@ So that's why SoraPlatform is created -> To stand opposed to the telemetry and b
 
 **What SoraPlatform will bring**
   1. SoraAgent as the main engine of the entire project -> https://github.com/Mochi-Sora/SoraAgent — **Live** (v0.4.1)
-  2. SoraDesk (Tauri v2) as the main direct connection channel to SoraAgent -> https://github.com/Mochi-Sora/SoraDesk — **Live** (v0.2.4)
+  2. SoraDesk (Tauri v2) as the main direct connection channel to SoraAgent -> https://github.com/Mochi-Sora/SoraDesk — **Live** (v0.2.5)
   3. SoraSkills as the broad term for framework-agnostic skills -> https://www.agensi.io/creators/mochi-sora — **Live** (State First Backend, context handoff)
   4. SoraPlugins as the broad term for SoraAgent dedicated plugins -> WIP
   5. SoraOS as an Arch-based KDE Plasma desktop layer -> https://github.com/Mochi-Sora/SoraOS — **Built** (M2b product stack and hosted development mirror, validated in QEMU)
@@ -25,7 +25,7 @@ So that's why SoraPlatform is created -> To stand opposed to the telemetry and b
 
 SoraAgent v0.4.1 is live: every system prompt now carries a small `AGENT.md` framework primer, on top of persistent specialists (delegation agents), the document conversion pipeline (PDF, Office, ODF, EPUB, EML, RTF, and archives), the hardened tool pack, session state, and graph-aware long-term memory. Setup configures all ten chat channels plus the SoraDesk desktop channel.
 
-SoraDesk v0.2.4 is live: Settings → Local desktop bridge can update SoraAgent and restart the bridge into the new framework. The Tauri v2 client, the local `sora_desktop` bridge, and signed-updater packaging remain built against the frozen v1 protocol. Chat, sessions, Specialists, calendar, memories, attachments, and settings work over local, SSH, or direct-IP connections. It requires SoraAgent 0.3.0+ and the matching bridge. The latest release ships a universal macOS `.dmg`, a Windows NSIS installer, and Linux `.AppImage`, `.deb`, and `.rpm` packages. Updater artifacts are signed; the macOS and Windows installers are not yet code-signed. It also keeps the interface polish pass: long session and profile names truncate cleanly at the 900 px minimum width, approval cards stay scoped to the active turn, and the Memories card grid stays balanced.
+SoraDesk v0.2.5 is live: Settings can update SoraAgent for local bridges and for SSH or direct-IP profiles; the framework updates in place, the bridge restarts, and the app reconnects. The Tauri v2 client, the local `sora_desktop` bridge, and signed-updater packaging remain built against the frozen v1 protocol. Chat, sessions, Specialists, calendar, memories, attachments, and settings work over local, SSH, or direct-IP connections. It requires SoraAgent 0.3.0+ and the matching bridge. The latest release ships a universal macOS `.dmg`, a Windows NSIS installer, and Linux `.AppImage`, `.deb`, and `.rpm` packages. Updater artifacts are signed; the macOS and Windows installers are not yet code-signed. It also keeps the interface polish pass: long session and profile names truncate cleanly at the 900 px minimum width, approval cards stay scoped to the active turn, and the Memories card grid stays balanced.
 
 SoraSkills is live on Agensi with two framework-agnostic skills: **State First Backend** (durable working state and curated knowledge for long-running agents) and **context handoff** (compact, structured handoffs that preserve task context across sessions).
 
