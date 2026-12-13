@@ -9,7 +9,8 @@
 <p align="center">
   <a href="https://mochi-sora.github.io/SoraOfficialWebsite/"><img src="https://img.shields.io/badge/live-mochi--sora.github.io-1f6feb" alt="Live site"></a>
   <a href="https://github.com/Mochi-Sora/SoraOfficialWebsite"><img src="https://img.shields.io/badge/static-HTML%20%7C%20CSS%20%7C%20JS-2ea44f" alt="Static HTML, CSS, and JavaScript"></a>
-  <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks"><img src="https://img.shields.io/badge/live%20benchmark-86.3%2F100-6f42c1" alt="Live benchmark 86.3/100"></a>
+  <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks"><img src="https://img.shields.io/badge/live%20benchmark%20%C2%B7%200.4.0-86.3%2F100-6f42c1" alt="Live benchmark 86.3/100 on SoraAgent 0.4.0"></a>
+  <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks-System/releases/tag/v0.12.0"><img src="https://img.shields.io/badge/harness-0.12.0-1f6feb" alt="Benchmark harness 0.12.0"></a>
 </p>
 
 <p align="center">
@@ -32,7 +33,7 @@ The site is deliberately **static**: plain HTML, CSS, and JavaScript with no bui
 - **SoraAgent** — what the engine does, the installer, and links to the README.
 - **SoraOS** — the Arch-based KDE Plasma desktop, its M3 installer and installable-system status, and links to the source and documentation.
 - **SoraSkills** — the two live Agensi skills and direct listings.
-- **Benchmarks** — the public SoraAgent scoreboard, loaded from the benchmark repository on page load.
+- **Benchmarks** — the public SoraAgent scoreboard, loaded from the benchmark repository on page load. The published live result is 86.3/100 on SoraAgent 0.4.0; the current harness is v0.12.0, and a fresh live pass on 0.5.1 is pending.
 - **Roadmap** — all ten SoraPlatform products, honestly marked live, built, or in development.
 - **In development**, **Purpose**, and **Contact** — what is next, why it exists, and where to find the community.
 
@@ -44,7 +45,7 @@ The site is deliberately **static**: plain HTML, CSS, and JavaScript with no bui
 | Preview locally | [Preview](#preview-locally) |
 | Change page copy or sections | [`index.html`](index.html) |
 | Change styling | [`assets/css/styles.css`](assets/css/styles.css) |
-| Update the benchmark snapshot | [`index.html`](index.html) (snapshot values), [`assets/js/scoreboard.js`](assets/js/scoreboard.js) (fetch logic), and the SoraAgent-Benchmarks repo |
+| Update the benchmark snapshot | [`index.html`](index.html) (snapshot values), [`assets/js/scoreboard.js`](assets/js/scoreboard.js) (fetch logic), the SoraAgent-Benchmarks repo, and the [harness release](https://github.com/Mochi-Sora/SoraAgent-Benchmarks-System/releases/tag/v0.12.0) |
 | Update product documents | [`documents/`](documents/) |
 | Join the community | [Discord](https://discord.gg/s8W6JfBSMH) |
 
@@ -92,7 +93,9 @@ SoraOfficialWebsite/
 
 ## Benchmark data
 
-The Benchmarks section ships with a snapshot of the latest run, then [`assets/js/scoreboard.js`](assets/js/scoreboard.js) fetches the public [SoraAgent live scoreboard](https://github.com/Mochi-Sora/SoraAgent-Benchmarks/blob/main/SoraAgent-live-scoreboard.md) on load and replaces the snapshot values in place. If the fetch fails, the snapshot stays and the status label switches to **Snapshot**.
+The Benchmarks section ships with a snapshot of the latest **published live** run, then [`assets/js/scoreboard.js`](assets/js/scoreboard.js) fetches the public [SoraAgent live scoreboard](https://github.com/Mochi-Sora/SoraAgent-Benchmarks/blob/main/SoraAgent-live-scoreboard.md) on load and replaces the snapshot values in place. If the fetch fails, the snapshot stays and the status label switches to **Snapshot**.
+
+The current snapshot is the historical **SoraAgent 0.4.0** live result produced by the nine-suite harness (report schema 1.1). The current harness is **v0.12.0** — 14 capability suites plus 1 conformance suite, 18 gates, with new sessions, safety, coding, protocol, robustness, and research coverage. A fresh live pass on SoraAgent 0.5.1 is pending. The website intentionally keeps the last real published result rather than substituting a simulated or partial score.
 
 To update it, publish a new `SoraAgent-live-scoreboard.md` in [SoraAgent-Benchmarks](https://github.com/Mochi-Sora/SoraAgent-Benchmarks). No website deploy is needed for the numbers; the next page load picks them up. The request is a plain GET to GitHub's raw CDN — no cookies, no analytics, and no other runtime network calls.
 

@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://mochi-sora.github.io/SoraOfficialWebsite/assets/img/og-cover.png?v=20261125">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mochi-Sora — Tam Kuan Hou">
-  <meta name="twitter:description" content="Open-source, independent software built against telemetry and bloat. Creator of SoraPlatform, SoraAgent, SoraDesk, SoraOS, and SoraSkills — with every release scored in public.">
+  <meta name="twitter:description" content="Open-source, independent software built against telemetry and bloat. Creator of SoraPlatform, SoraAgent, SoraDesk, SoraOS, and SoraSkills — with benchmark results and the harness published in public.">
   <meta name="twitter:image" content="https://mochi-sora.github.io/SoraOfficialWebsite/assets/img/og-cover.png?v=20261125">
 
   <link rel="icon" href="assets/img/favicon.svg?v=20261125" type="image/svg+xml">
@@ -640,7 +640,7 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
         <div class="section-head reveal">
           <p class="section-label"><span>06</span> Benchmarks</p>
           <h2 class="section-title" id="bench-title"><span class="title-line">Measured,</span> <em>not claimed.</em></h2>
-          <p class="section-lede">Can you trust it? We publish the same repeatable tests for every release, including the scores that are not flattering. These numbers load from the public scoreboard, so they move as the engine does.</p>
+          <p class="section-lede">Can you trust it? We publish the same repeatable tests and the harness behind them, including the scores that are not flattering. The latest published live run is shown below, and the next pass will add the newer suites. These numbers load from the public scoreboard, so they move as the engine does.</p>
         </div>
 
         <div class="bench-grid">
@@ -659,7 +659,7 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
               </div>
               <div class="bench-verdict">
                 <p class="bench-grade">Grade <strong data-bench="grade">B</strong></p>
-                <p class="bench-verdict-note">Nine suites, including the awkward cases: memory, approvals, files, security, and state. Weak scores stay visible.</p>
+                <p class="bench-verdict-note">Nine suites in this 0.4.0 run, including the awkward cases: memory, approvals, files, security, and state. Weak scores stay visible.</p>
               </div>
             </div>
 
@@ -827,6 +827,7 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
         </div>
 
         <div class="bench-foot reveal">
+          <p><strong>Snapshot note:</strong> the numbers above are the published live <strong>SoraAgent 0.4.0</strong> run (nine-suite report schema 1.1). The current benchmark harness is <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks-System/releases/tag/v0.12.0" target="_blank" rel="noopener noreferrer"><strong>v0.12.0</strong></a> — 14 capability suites plus 1 conformance suite, 18 gates — and adds sessions, safety, coding, protocol, robustness, and research. A fresh live pass on SoraAgent 0.5.1 is pending; this section refreshes when it is published.</p>
           <p><strong>In plain English:</strong> higher is better, and a B means the agent is useful but still leaves room to improve. Nothing is cherry-picked; weak suites stay in the table. The full run is published in the <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks" target="_blank" rel="noopener noreferrer">SoraAgent-Benchmarks</a> repository. The benchmark harness is MIT-licensed; SoraAgent itself is AGPL-3.0-only.</p>
           <a class="btn btn-primary btn-small" href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks/blob/main/SoraAgent-live-scoreboard.md" target="_blank" rel="noopener noreferrer">Full scoreboard <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
         </div>
