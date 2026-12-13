@@ -100,7 +100,7 @@ To update it, publish a new `SoraAgent-live-scoreboard.md` in [SoraAgent-Benchma
 
 - Responsive down to small mobile widths and respects `prefers-reduced-motion`.
 - The install tabs, copy buttons, mobile navigation, and scroll-reveal effects live in [`assets/js/main.js`](assets/js/main.js).
-- Local documents under [`documents/`](documents/) are convenience mirrors. The GitHub repository versions are canonical.
+- Local documents under [`documents/`](documents/) are convenience mirrors. The GitHub repository versions are canonical. The mirrors include the SoraAgent README, changelog, protocol specification and migration guide; the SoraDesk README, connection, protocol, and release docs; and the SoraOS README, architecture, testing, and Secure Boot docs.
 - Fonts are self-hosted under `assets/fonts/`; Sora, Inter, and Instrument Serif are licensed under the SIL Open Font License.
 - The social preview image is `assets/img/og-cover.png` (1200 × 630). `og:image` and `twitter:image` use absolute URLs so previews work reliably after deployment.
 - SoraAgent, SoraDesk, and SoraOS are licensed **AGPL-3.0-only**. The SoraAgent benchmark harness is **MIT-licensed**. Website copy and branding are © 2026 Tam Kuan Hou (譚君浩 / Marco Tam).
