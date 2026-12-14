@@ -461,14 +461,14 @@
             <div class="install-body">
               <div class="install-pane is-active" id="pane-unix" role="tabpanel" aria-labelledby="tab-unix" data-pane="unix">
                 <div class="code-block">
-                  <pre><code>curl -fsSL https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.5.2/install.sh | bash</code></pre>
+                  <pre><code>curl -fsSL https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.5.3/install.sh | bash</code></pre>
                   <button class="copy-btn" type="button">Copy</button>
                 </div>
                 <p>Installs SoraAgent into an isolated virtual environment and adds the <code>sora</code> commands to your PATH.</p>
               </div>
               <div class="install-pane" id="pane-windows" role="tabpanel" aria-labelledby="tab-windows" data-pane="windows" hidden>
                 <div class="code-block">
-                  <pre><code>irm https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.5.2/install.ps1 | iex</code></pre>
+                  <pre><code>irm https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.5.3/install.ps1 | iex</code></pre>
                   <button class="copy-btn" type="button">Copy</button>
                 </div>
                 <p>Installs SoraAgent into an isolated environment on Windows and verifies the console scripts.</p>
@@ -485,9 +485,9 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
                 <p>For contributors. On Windows, activate with <code>.venv\Scripts\activate</code>.</p>
               </div>
             </div>
-            <p class="install-note">The setup wizard lists all ten chat channels and can start the SoraDesk bridge for you.</p>
+            <p class="install-note">The installer checks for Python 3.11+, <code>curl</code>/<code>wget</code>, and <code>tar</code>, and installs anything missing with your system package manager first. The setup wizard lists all ten chat channels and can start the SoraDesk bridge for you.</p>
             <div class="install-meta">
-              <span>v0.5.2</span><span>Python 3.11+</span><span>AGPL-3.0-only</span><span>stdlib-only core</span>
+              <span>v0.5.3</span><span>Python 3.11+</span><span>AGPL-3.0-only</span><span>stdlib-only core</span>
             </div>
           </div>
         </div>
@@ -575,7 +575,7 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
           </div>
           <div class="flagship-fact">
             <h3>Status</h3>
-            <p>Twelve packages, including <code>soraos-defaults</code> for LUKS1 boot hooks and the Calamares installer, are published from the signed development <code>[soraos]</code> mirror; chroot builds are hermetic and ISO checksums are signed. With SoraAgent 0.5.2 and SoraDesk 0.3.0 on board, the M3 live image and installed system are QEMU-validated on UEFI, BIOS, and the speech entry. The ISO and installed system are still unsigned; real-hardware validation is next.</p>
+            <p>Twelve packages, including <code>soraos-defaults</code> for LUKS1 boot hooks and the Calamares installer, are published from the signed development <code>[soraos]</code> mirror; chroot builds are hermetic and ISO checksums are signed. With SoraAgent 0.5.3 and SoraDesk 0.3.0 on board, the M3 live image and installed system are QEMU-validated on UEFI, BIOS, and the speech entry. The ISO and installed system are still unsigned; real-hardware validation is next.</p>
           </div>
           <div class="flagship-fact">
             <h3>Try it</h3>
@@ -827,7 +827,7 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
         </div>
 
         <div class="bench-foot reveal">
-          <p><strong>Snapshot note:</strong> the numbers above are the published live <strong>SoraAgent 0.4.0</strong> run (nine-suite report schema 1.1). The current benchmark harness is <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks-System/releases/tag/v0.12.0" target="_blank" rel="noopener noreferrer"><strong>v0.12.0</strong></a> — 14 capability suites plus 1 conformance suite, 18 gates — and adds sessions, safety, coding, protocol, robustness, and research. A fresh live pass on SoraAgent 0.5.2 is pending; this section refreshes when it is published.</p>
+          <p><strong>Snapshot note:</strong> the numbers above are the published live <strong>SoraAgent 0.4.0</strong> run (nine-suite report schema 1.1). The current benchmark harness is <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks-System/releases/tag/v0.12.0" target="_blank" rel="noopener noreferrer"><strong>v0.12.0</strong></a> — 14 capability suites plus 1 conformance suite, 18 gates — and adds sessions, safety, coding, protocol, robustness, and research. A fresh live pass on SoraAgent 0.5.3 is pending; this section refreshes when it is published.</p>
           <p><strong>In plain English:</strong> higher is better, and a B means the agent is useful but still leaves room to improve. Nothing is cherry-picked; weak suites stay in the table. The full run is published in the <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks" target="_blank" rel="noopener noreferrer">SoraAgent-Benchmarks</a> repository. The benchmark harness is MIT-licensed; SoraAgent itself is AGPL-3.0-only.</p>
           <a class="btn btn-primary btn-small" href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks/blob/main/SoraAgent-live-scoreboard.md" target="_blank" rel="noopener noreferrer">Full scoreboard <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
         </div>
