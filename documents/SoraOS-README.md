@@ -115,7 +115,7 @@
 
 ### What M2b adds
 
-> The package definitions now build `sora-agent` 0.5.1, `sora-desk` 0.3.0, and
+> The package definitions now build `sora-agent` 0.5.2, `sora-desk` 0.3.0, and
 > `sora-desk-bridge` 0.3.0. The versions below are the original M2b integration
 > snapshot.
 
@@ -168,7 +168,7 @@
 - `soraos-release` 0.2.0 adds the standard `%wheel` sudoers rule for installed
   users; `soraos-branding` 0.2.0 adds the SoraOS greeter wallpaper for the
   installed Plasma Login Manager.
-- `sora-agent` is updated to 0.5.1, which requires Python 3.11 or newer and
+- `sora-agent` is updated to 0.5.2, which requires Python 3.11 or newer and
   brings parallel delegation, the soft memory-recall policy, and the memory
   retrieval improvements, with `sora-desk` and `sora-desk-bridge` at 0.3.0. The
   M2b section records the original 0.4.1/0.2.6 integration.
@@ -226,7 +226,8 @@ required. archiso 92 can build unprivileged through user namespaces, so the ISO 
 does not need sudo.
 
 ```bash
-sudo pacman -S --needed archiso devtools qemu-desktop edk2-ovmf librsvg base-devel gnupg \
+# Refresh the sync database first; a stale database makes package downloads 404.
+sudo pacman -Syu --needed archiso devtools qemu-desktop edk2-ovmf librsvg base-devel gnupg \
   rust nodejs npm python-build python-installer python-wheel python-setuptools \
   webkit2gtk-4.1 gtk3 cmake ninja extra-cmake-modules kcoreaddons kpmcore \
   libpwquality qt6-declarative qt6-svg qt6-tools qt6-translations yaml-cpp \
@@ -236,8 +237,8 @@ sudo pacman -S --needed archiso devtools qemu-desktop edk2-ovmf librsvg base-dev
 make deps                   # report what is installed
 ./scripts/gen-test-key.sh   # once: create the local TEST signing key
 make check                  # static validation of the profile and packages
-make repo                   # build, sign, and verify repo/x86_64
-make repo-chroot            # same, in a clean chroot (needs sudo; publishable)
+make repo                   # build, sign, and verify repo/x86_64 (host iteration)
+sudo make repo-chroot       # same, in a clean chroot (publishable)
 make iso                    # build out/soraos-YYYY.MM.DD-x86_64.iso
 make run                    # boot the newest ISO in UEFI QEMU
 make run-bios               # boot the newest ISO in BIOS QEMU
@@ -250,9 +251,11 @@ with the pinned configuration in `packaging/makepkg.conf`, and is the only build
 be published. It needs root for the chroot on first run (the chroot under `repo/.chroot` is
 reused afterwards) and the script hands artifact ownership back to the invoking user.
 
-`make iso` calls `scripts/build-repo.sh` automatically, stages the signed
-repository into the profile for the build, and removes the staged copy on exit.
-Use `SORAOS_SKIP_REPO=1 make iso` to rebuild only the ISO while iterating.
+`make iso` reuses an existing signed `repo/x86_64`; it only builds the repo
+when none exists. This prevents a host build from silently replacing a
+chroot-built repo during an ISO build. Run `sudo make repo-chroot` first, then
+`make iso`. Use `SORAOS_REBUILD_REPO=1 make iso` to force a repo rebuild, or
+`SORAOS_SKIP_REPO=1 make iso` to skip the repo step explicitly.
 `make clean` removes `work/`, `out/`, and the generated `repo/x86_64`, but keeps
 the test key so the next build can reuse it.
 
