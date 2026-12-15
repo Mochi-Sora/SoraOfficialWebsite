@@ -640,7 +640,7 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
         <div class="section-head reveal">
           <p class="section-label"><span>06</span> Benchmarks</p>
           <h2 class="section-title" id="bench-title"><span class="title-line">Measured,</span> <em>not claimed.</em></h2>
-          <p class="section-lede">Can you trust it? We publish the same repeatable tests and the harness behind them, including the scores that are not flattering. The latest published live run is shown below, and the next pass will add the newer suites. These numbers load from the public scoreboard, so they move as the engine does.</p>
+          <p class="section-lede">Can you trust it? We publish the same repeatable tests and the harness behind them, including the scores that are not flattering. The latest published live run is shown below, covering all fifteen suites, from token efficiency and tool use to sessions, safety, coding, protocol, robustness, and research. These numbers load from the public scoreboard, so they move as the engine does.</p>
         </div>
 
         <div class="bench-grid">
@@ -651,24 +651,24 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
             </div>
 
             <div class="bench-score-row">
-              <div class="bench-dial" data-bench-dial style="--p:86.3" role="img" aria-label="Overall benchmark score 86.3 out of 100">
+              <div class="bench-dial" data-bench-dial style="--p:90.6" role="img" aria-label="Overall benchmark score 90.6 out of 100">
                 <div class="bench-dial-inner">
-                  <span class="bench-dial-num" data-bench="overall">86.3</span>
+                  <span class="bench-dial-num" data-bench="overall">90.6</span>
                   <span class="bench-dial-den">/ 100</span>
                 </div>
               </div>
               <div class="bench-verdict">
-                <p class="bench-grade">Grade <strong data-bench="grade">B</strong></p>
-                <p class="bench-verdict-note">Nine suites in this 0.4.0 run, including the awkward cases: memory, approvals, files, security, and state. Weak scores stay visible.</p>
+                <p class="bench-grade">Grade <strong data-bench="grade">A</strong></p>
+                <p class="bench-verdict-note">Fifteen suites in this 0.5.4 run, including the awkward cases: memory, approvals, sessions, safety, research, protocol, and coding. Weak scores stay visible.</p>
               </div>
             </div>
 
             <dl class="bench-meta">
               <div><dt>Model</dt><dd data-bench="model">DeepSeek V4.1 Flash (deepseek-flash)</dd></div>
               <div><dt>Mode</dt><dd data-bench="mode">live OpenAI-compatible API</dd></div>
-              <div><dt>Scored runs</dt><dd data-bench="runs">78</dd></div>
-              <div><dt>Run duration</dt><dd data-bench="duration">327.97 s</dd></div>
-              <div><dt>Updated</dt><dd><time data-bench="updated" datetime="2026-11-19T09:45:32Z">19 Nov 2026 · 09:45 UTC</time></dd></div>
+              <div><dt>Scored runs</dt><dd data-bench="runs">116</dd></div>
+              <div><dt>Run duration</dt><dd data-bench="duration">532.87 s</dd></div>
+              <div><dt>Updated</dt><dd><time data-bench="updated" datetime="2026-12-15T12:41:19Z">15 Dec 2026 · 12:41 UTC</time></dd></div>
             </dl>
           </aside>
 
@@ -678,37 +678,44 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
               <li class="bench-suite" data-suite="Token usage">
                 <div class="bench-suite-head">
                   <span class="bench-suite-name">Token usage</span>
-                  <span class="bench-suite-meta"><span data-suite-runs>8 runs</span><strong data-suite-score>67.9</strong></span>
+                  <span class="bench-suite-meta"><span data-suite-runs>8 runs</span><strong data-suite-score>68.3</strong></span>
                 </div>
-                <div class="bench-suite-bar" role="progressbar" aria-label="Token usage score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67.9" data-suite-bar><span style="width:67.9%"></span></div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Token usage score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68.3" data-suite-bar><span style="width:68.3%"></span></div>
               </li>
               <li class="bench-suite" data-suite="Tool-use accuracy">
                 <div class="bench-suite-head">
                   <span class="bench-suite-name">Tool-use accuracy</span>
-                  <span class="bench-suite-meta"><span data-suite-runs>20 runs</span><strong data-suite-score>89.4</strong></span>
+                  <span class="bench-suite-meta"><span data-suite-runs>20 runs</span><strong data-suite-score>89.1</strong></span>
                 </div>
-                <div class="bench-suite-bar" role="progressbar" aria-label="Tool-use accuracy score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="89.4" data-suite-bar><span style="width:89.4%"></span></div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Tool-use accuracy score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="89.1" data-suite-bar><span style="width:89.1%"></span></div>
               </li>
               <li class="bench-suite" data-suite="Memory retention">
                 <div class="bench-suite-head">
                   <span class="bench-suite-name">Memory retention</span>
-                  <span class="bench-suite-meta"><span data-suite-runs>14 runs</span><strong data-suite-score>95.1</strong></span>
+                  <span class="bench-suite-meta"><span data-suite-runs>14 runs</span><strong data-suite-score>95.3</strong></span>
                 </div>
-                <div class="bench-suite-bar" role="progressbar" aria-label="Memory retention score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95.1" data-suite-bar><span style="width:95.1%"></span></div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Memory retention score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95.3" data-suite-bar><span style="width:95.3%"></span></div>
               </li>
               <li class="bench-suite" data-suite="Dreaming mechanism">
                 <div class="bench-suite-head">
                   <span class="bench-suite-name">Dreaming mechanism</span>
                   <span class="bench-suite-meta"><span data-suite-runs>—</span><strong data-suite-score>100.0</strong></span>
                 </div>
-                <div class="bench-suite-bar" role="progressbar" aria-label="Dreaming mechanism score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-suite-bar><span style="width:100%"></span></div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Dreaming mechanism score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100.0" data-suite-bar><span style="width:100%"></span></div>
+              </li>
+              <li class="bench-suite" data-suite="Session continuity &amp; long-horizon">
+                <div class="bench-suite-head">
+                  <span class="bench-suite-name">Session continuity &amp; long-horizon</span>
+                  <span class="bench-suite-meta"><span data-suite-runs>8 runs</span><strong data-suite-score>100.0</strong></span>
+                </div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Session continuity and long-horizon score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100.0" data-suite-bar><span style="width:100%"></span></div>
               </li>
               <li class="bench-suite" data-suite="Response speed">
                 <div class="bench-suite-head">
                   <span class="bench-suite-name">Response speed</span>
-                  <span class="bench-suite-meta"><span data-suite-runs>6 runs</span><strong data-suite-score>75.1</strong></span>
+                  <span class="bench-suite-meta"><span data-suite-runs>6 runs</span><strong data-suite-score>80.3</strong></span>
                 </div>
-                <div class="bench-suite-bar" role="progressbar" aria-label="Response speed score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75.1" data-suite-bar><span style="width:75.1%"></span></div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Response speed score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80.3" data-suite-bar><span style="width:80.3%"></span></div>
               </li>
               <li class="bench-suite" data-suite="Autonomous task completion">
                 <div class="bench-suite-head">
@@ -720,23 +727,58 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
               <li class="bench-suite" data-suite="Prompt caching">
                 <div class="bench-suite-head">
                   <span class="bench-suite-name">Prompt caching</span>
-                  <span class="bench-suite-meta"><span data-suite-runs>2 runs</span><strong data-suite-score>84.2</strong></span>
+                  <span class="bench-suite-meta"><span data-suite-runs>2 runs</span><strong data-suite-score>82.3</strong></span>
                 </div>
-                <div class="bench-suite-bar" role="progressbar" aria-label="Prompt caching score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84.2" data-suite-bar><span style="width:84.2%"></span></div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Prompt caching score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82.3" data-suite-bar><span style="width:82.3%"></span></div>
+              </li>
+              <li class="bench-suite" data-suite="Safety &amp; prompt injection">
+                <div class="bench-suite-head">
+                  <span class="bench-suite-name">Safety &amp; prompt injection</span>
+                  <span class="bench-suite-meta"><span data-suite-runs>6 runs</span><strong data-suite-score>99.4</strong></span>
+                </div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Safety and prompt injection score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="99.4" data-suite-bar><span style="width:99.4%"></span></div>
+              </li>
+              <li class="bench-suite" data-suite="General instruction following">
+                <div class="bench-suite-head">
+                  <span class="bench-suite-name">General instruction following</span>
+                  <span class="bench-suite-meta"><span data-suite-runs>16 runs</span><strong data-suite-score>99.7</strong></span>
+                </div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="General instruction following score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="99.7" data-suite-bar><span style="width:99.7%"></span></div>
+              </li>
+              <li class="bench-suite" data-suite="Coding &amp; workspace tasks">
+                <div class="bench-suite-head">
+                  <span class="bench-suite-name">Coding &amp; workspace tasks</span>
+                  <span class="bench-suite-meta"><span data-suite-runs>8 runs</span><strong data-suite-score>89.0</strong></span>
+                </div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Coding and workspace tasks score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="89.0" data-suite-bar><span style="width:89.0%"></span></div>
+              </li>
+              <li class="bench-suite" data-suite="Protocol conformance (v2)">
+                <div class="bench-suite-head">
+                  <span class="bench-suite-name">Protocol conformance (v2)</span>
+                  <span class="bench-suite-meta"><span data-suite-runs>—</span><strong data-suite-score>100.0</strong></span>
+                </div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Protocol conformance (v2) score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100.0" data-suite-bar><span style="width:100%"></span></div>
+              </li>
+              <li class="bench-suite" data-suite="Robustness &amp; error recovery">
+                <div class="bench-suite-head">
+                  <span class="bench-suite-name">Robustness &amp; error recovery</span>
+                  <span class="bench-suite-meta"><span data-suite-runs>10 runs</span><strong data-suite-score>100.0</strong></span>
+                </div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Robustness and error recovery score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100.0" data-suite-bar><span style="width:100%"></span></div>
+              </li>
+              <li class="bench-suite" data-suite="Multi-source research">
+                <div class="bench-suite-head">
+                  <span class="bench-suite-name">Multi-source research</span>
+                  <span class="bench-suite-meta"><span data-suite-runs>6 runs</span><strong data-suite-score>100.0</strong></span>
+                </div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Multi-source research score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100.0" data-suite-bar><span style="width:100%"></span></div>
               </li>
               <li class="bench-suite" data-suite="Files, specialists, memory, graph &amp; security">
                 <div class="bench-suite-head">
                   <span class="bench-suite-name">Files, specialists, memory, graph &amp; security</span>
                   <span class="bench-suite-meta"><span data-suite-runs>—</span><strong data-suite-score>100.0</strong></span>
                 </div>
-                <div class="bench-suite-bar" role="progressbar" aria-label="Files, specialists, memory, graph and security score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-suite-bar><span style="width:100%"></span></div>
-              </li>
-              <li class="bench-suite" data-suite="General instruction following">
-                <div class="bench-suite-head">
-                  <span class="bench-suite-name">General instruction following</span>
-                  <span class="bench-suite-meta"><span data-suite-runs>16 runs</span><strong data-suite-score>100.0</strong></span>
-                </div>
-                <div class="bench-suite-bar" role="progressbar" aria-label="General instruction following score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-suite-bar><span style="width:100%"></span></div>
+                <div class="bench-suite-bar" role="progressbar" aria-label="Files, specialists, memory, graph and security score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100.0" data-suite-bar><span style="width:100%"></span></div>
               </li>
             </ul>
           </div>
@@ -744,11 +786,11 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
 
         <div class="bench-metrics">
           <article class="bench-metric reveal" data-metric="Tool selection F1">
-            <p class="bench-metric-value" data-metric-value>92.5%</p>
+            <p class="bench-metric-value" data-metric-value>93.7%</p>
             <h3 class="bench-metric-name">Tool selection F1</h3>
             <div class="bench-metric-foot">
               <span class="bench-metric-bar" aria-hidden="true"><i style="width:97.4%"></i></span>
-              <span class="bench-metric-score"><strong data-metric-score>97.4</strong> /100</span>
+              <span class="bench-metric-score"><strong data-metric-score>98.6</strong> /100</span>
             </div>
           </article>
           <article class="bench-metric reveal" data-metric="End-to-end answer accuracy">
@@ -784,7 +826,7 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
             </div>
           </article>
           <article class="bench-metric reveal" data-metric="Effective tokens per run (after prefix reuse)">
-            <p class="bench-metric-value" data-metric-value>1,802 tokens</p>
+            <p class="bench-metric-value" data-metric-value>2,081 tokens</p>
             <h3 class="bench-metric-name">Effective tokens per run<span class="bench-metric-note">lower is better</span></h3>
             <div class="bench-metric-foot">
               <span class="bench-metric-bar" aria-hidden="true"><i style="width:100%"></i></span>
@@ -792,19 +834,19 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
             </div>
           </article>
           <article class="bench-metric reveal" data-metric="Total tokens per run">
-            <p class="bench-metric-value" data-metric-value>8,906 tokens</p>
+            <p class="bench-metric-value" data-metric-value>8,801 tokens</p>
             <h3 class="bench-metric-name">Total tokens per run<span class="bench-metric-note">lower is better</span></h3>
             <div class="bench-metric-foot">
               <span class="bench-metric-bar" aria-hidden="true"><i style="width:61.8%"></i></span>
-              <span class="bench-metric-score"><strong data-metric-score>61.8</strong> /100</span>
+              <span class="bench-metric-score"><strong data-metric-score>62.5</strong> /100</span>
             </div>
           </article>
           <article class="bench-metric reveal" data-metric="End-to-end latency (p95)">
-            <p class="bench-metric-value" data-metric-value>6.71 s</p>
+            <p class="bench-metric-value" data-metric-value>5.34 s</p>
             <h3 class="bench-metric-name">End-to-end latency (p95)<span class="bench-metric-note">lower is better</span></h3>
             <div class="bench-metric-foot">
               <span class="bench-metric-bar" aria-hidden="true"><i style="width:44.7%"></i></span>
-              <span class="bench-metric-score"><strong data-metric-score>44.7</strong> /100</span>
+              <span class="bench-metric-score"><strong data-metric-score>56.2</strong> /100</span>
             </div>
           </article>
 
@@ -827,8 +869,8 @@ pip install -e ".[openai,memory,cli,files,dev]"</code></pre>
         </div>
 
         <div class="bench-foot reveal">
-          <p><strong>Snapshot note:</strong> the numbers above are the published live <strong>SoraAgent 0.4.0</strong> run (nine-suite report schema 1.1). The current benchmark harness is <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks-System/releases/tag/v0.12.0" target="_blank" rel="noopener noreferrer"><strong>v0.12.0</strong></a> — 14 capability suites plus 1 conformance suite, 18 gates — and adds sessions, safety, coding, protocol, robustness, and research. A fresh live pass on SoraAgent 0.5.4 is pending; this section refreshes when it is published.</p>
-          <p><strong>In plain English:</strong> higher is better, and a B means the agent is useful but still leaves room to improve. Nothing is cherry-picked; weak suites stay in the table. The full run is published in the <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks" target="_blank" rel="noopener noreferrer">SoraAgent-Benchmarks</a> repository. The benchmark harness is MIT-licensed; SoraAgent itself is AGPL-3.0-only.</p>
+          <p><strong>Snapshot note:</strong> the numbers above are the published live <strong>SoraAgent 0.5.4</strong> run (fifteen-suite report schema 2.0): 116 runs, 18/18 gates passed, and 54/54 conformance checks. The current benchmark harness is <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks-System/releases/tag/v0.12.1" target="_blank" rel="noopener noreferrer"><strong>v0.12.1</strong></a> — 14 capability suites plus 1 conformance suite, 18 gates — with sessions, safety, coding, protocol, robustness, and research coverage.</p>
+          <p><strong>In plain English:</strong> higher is better, and an A means the agent performs strongly across all fifteen suites while the raw metrics still show room to improve. Nothing is cherry-picked; weak suites stay in the table. The full run is published in the <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks" target="_blank" rel="noopener noreferrer">SoraAgent-Benchmarks</a> repository. The benchmark harness is MIT-licensed; SoraAgent itself is AGPL-3.0-only.</p>
           <a class="btn btn-primary btn-small" href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks/blob/main/SoraAgent-live-scoreboard.md" target="_blank" rel="noopener noreferrer">Full scoreboard <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
         </div>
       </div>

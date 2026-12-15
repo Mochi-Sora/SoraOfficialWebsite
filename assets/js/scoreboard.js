@@ -85,11 +85,23 @@
     const scoreMatch = overallScore.match(/([\d.]+)\s*\/\s*100/);
     const gradeMatch = overallScore.match(/\(([A-F][+-]?)\)/);
 
-    const suites = parseTable(sections["Suite scores"] || []).map(([name, score, runs]) => ({
-      name,
-      score: toNumber(score),
-      runs: clean(runs || ""),
-    }));
+    const suites = parseTable(sections["Suite scores"] || []).map((cells) => {
+      // New format: | Suite | Track | Score | Runs | Status |
+      // Legacy format: | Suite | Score | Runs |
+      if (cells.length >= 4 && toNumber(cells[2]) !== null) {
+        return {
+          name: cells[0],
+          track: clean(cells[1] || ""),
+          score: toNumber(cells[2]),
+          runs: clean(cells[3] || ""),
+        };
+      }
+      return {
+        name: cells[0],
+        score: toNumber(cells[1]),
+        runs: clean(cells[2] || ""),
+      };
+    });
 
     // Cards can reference any metric table, not just the headline block.
     const metrics = new Map();
