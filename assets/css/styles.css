@@ -42,8 +42,8 @@
   --ink: #1a1713;
   --ink-2: #2a251f;
   --ink-soft: #4f483e;
-  --muted: #6f675c;
-  --muted-2: #8b8276;
+  --muted: #5f574c;
+  --muted-2: #736a5d;
   --line: rgba(26, 23, 19, 0.12);
   --line-strong: rgba(26, 23, 19, 0.22);
   --coral: #ef6a4c;
@@ -57,7 +57,7 @@
   --dark: #171411;
   --dark-2: #211d18;
   --dark-text: #f8f0e3;
-  --dark-muted: #b9ae9e;
+  --dark-muted: #c6bcae;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -91,7 +91,7 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -3741,4 +3741,376 @@ body.nav-open {
   color: rgba(248, 240, 227, 0.62);
   font-size: 0.72rem;
   line-height: 1.55;
+}
+
+
+/* ==========================================================================
+   Readability pass
+   Larger body copy, roomier line spacing, and stronger secondary contrast.
+   ========================================================================== */
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.section-title {
+  line-height: 1.04;
+}
+
+.section-lede {
+  max-width: 64ch;
+  font-size: 1.06rem;
+  line-height: 1.75;
+}
+
+.hero-lede {
+  max-width: 58ch;
+  font-size: 1.14rem;
+  line-height: 1.72;
+}
+
+.hero-alt {
+  font-size: 0.95rem;
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+}
+
+.section-label {
+  font-size: 0.76rem;
+}
+
+.site-nav a {
+  font-size: 0.86rem;
+}
+
+.brand-text small {
+  font-size: 0.62rem;
+}
+
+.btn {
+  font-size: 0.92rem;
+}
+
+.btn-small {
+  min-height: 42px;
+  font-size: 0.84rem;
+}
+
+.text-link {
+  font-size: 0.9rem;
+}
+
+.hero-scroll {
+  font-size: 0.72rem;
+}
+
+.id-card-badge {
+  font-size: 0.64rem;
+}
+
+.id-card-heading p {
+  font-size: 0.9rem;
+}
+
+.id-card-link-text strong {
+  font-size: 0.9rem;
+}
+
+.id-card-link-text small {
+  font-size: 0.72rem;
+}
+
+/* Features and facts */
+.feature h3 {
+  font-size: 1rem;
+}
+
+.feature p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.feature code {
+  font-size: 0.8rem;
+}
+
+.flagship-fact h3 {
+  font-size: 0.72rem;
+}
+
+.flagship-fact p {
+  font-size: 0.92rem;
+  line-height: 1.68;
+}
+
+.flagship-fact code {
+  font-size: 0.8rem;
+}
+
+.desk-facts h3 {
+  color: rgba(248, 240, 227, 0.6);
+}
+
+/* Install panel */
+.install-tab {
+  font-size: 0.8rem;
+}
+
+.install-pane p {
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.code-block code {
+  font-size: 0.82rem;
+}
+
+.copy-btn {
+  font-size: 0.66rem;
+}
+
+.install-meta {
+  font-size: 0.68rem;
+}
+
+.install-note {
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+/* Roadmap */
+.roadmap-legend {
+  font-size: 0.78rem;
+}
+
+.product-num {
+  font-size: 0.68rem;
+}
+
+.product-head h3 {
+  font-size: 1.04rem;
+}
+
+.product-body p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+/* Purpose */
+.purpose-lede,
+.platform-lede {
+  font-size: 1.06rem;
+  line-height: 1.75;
+}
+
+.purpose-lede + .purpose-lede {
+  margin-top: 16px;
+}
+
+.purpose-quote cite,
+.platform-quote cite {
+  font-size: 0.72rem;
+}
+
+.principle-card h3 {
+  font-size: 1.12rem;
+}
+
+.principle-card p {
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+.principle-card .text-link {
+  font-size: 0.88rem;
+}
+
+.purpose-facts span {
+  font-size: 0.74rem;
+}
+
+/* Skills */
+.skills-status,
+.desk-status-line {
+  font-size: 0.8rem;
+}
+
+.skills-points li {
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.skill-price {
+  font-size: 0.72rem;
+}
+
+.skill-card p {
+  font-size: 0.95rem;
+  line-height: 1.66;
+}
+
+.skill-card-foot {
+  font-size: 0.68rem;
+}
+
+.skills-note {
+  font-size: 0.84rem;
+}
+
+/* Benchmarks */
+.bench-live {
+  font-size: 0.72rem;
+}
+
+.bench-source {
+  font-size: 0.68rem;
+}
+
+.bench-dial-den {
+  font-size: 0.85rem;
+}
+
+.bench-grade {
+  font-size: 0.66rem;
+}
+
+.bench-grade strong {
+  font-size: 1rem;
+}
+
+.bench-verdict-note {
+  max-width: 36ch;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.bench-meta dt {
+  font-size: 0.66rem;
+}
+
+.bench-meta dd {
+  font-size: 0.9rem;
+}
+
+.bench-subhead {
+  font-size: 0.68rem;
+}
+
+.bench-suite-name {
+  font-size: 0.94rem;
+}
+
+.bench-suite-meta {
+  font-size: 0.78rem;
+}
+
+.bench-suite-meta strong {
+  font-size: 1.02rem;
+}
+
+.bench-metric-name {
+  font-size: 0.72rem;
+}
+
+.bench-metric-note {
+  font-size: 0.66rem;
+}
+
+.bench-metric-score {
+  font-size: 0.72rem;
+}
+
+.bench-foot p {
+  font-size: 0.92rem;
+  line-height: 1.68;
+}
+
+/* Preview captions and mock UI */
+.desk-titlebar,
+.desk-nav span,
+.desk-msg,
+.desk-composer,
+.desk-chat-head {
+  font-size: 0.7rem;
+}
+
+.desk-caption {
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+/* In development */
+.dev-status {
+  font-size: 0.66rem;
+}
+
+.dev-card p {
+  font-size: 0.95rem;
+  line-height: 1.66;
+}
+
+.dev-note {
+  font-size: 0.68rem;
+}
+
+.dev-cta p {
+  font-size: 0.92rem;
+}
+
+/* Contact and footer */
+.contact-kicker {
+  font-size: 0.68rem;
+}
+
+.contact-card p {
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.contact-link {
+  font-size: 0.74rem;
+}
+
+.contact-signature strong {
+  font-size: 0.96rem;
+}
+
+.contact-signature p {
+  font-size: 0.84rem;
+}
+
+.footer-heading {
+  font-size: 0.68rem;
+}
+
+.footer-link-row a,
+.footer-nav a {
+  font-size: 0.86rem;
+}
+
+.footer-bottom {
+  font-size: 0.78rem;
+}
+
+.not-found-footer {
+  font-size: 0.78rem;
+}
+
+@media (max-width: 560px) {
+  .section-lede {
+    font-size: 1rem;
+  }
+
+  .code-block code {
+    font-size: 0.78rem;
+  }
 }
