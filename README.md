@@ -28,8 +28,8 @@ The site is deliberately **static**: plain HTML, CSS, and JavaScript with no bui
 
 ## What is on the site
 
-- **Start here** — four simple ways in: the desktop app, the agent, the OS, or a portable skill.
-- **SoraDesk** — the native desktop client, download buttons, and a product preview.
+- **Start here** — four simple ways in: SoraDesk, the agent, the OS, or a portable skill.
+- **SoraDesk** — the native desktop and mobile client (iOS and Android targets), download buttons, and a product preview.
 - **SoraAgent** — what the engine does, the installer, and links to the README.
 - **SoraOS** — the Arch-based KDE Plasma desktop, its M3 installer and installable-system status, and links to the source and documentation.
 - **SoraSkills** — the two live Agensi skills and direct listings.
