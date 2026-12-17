@@ -111,6 +111,19 @@ qemu-system-x86_64 -machine q35 -m 4096 -smp 4 -enable-kvm -cpu host \
   -cdrom out/soraos-*.iso
 ```
 
+`make run-share` boots the ISO with a host directory exposed over virtio-9p so
+files can move between host and guest. The default host directory is
+`out/share`; override it with `SHARE=/path make run-share`, or combine sharing
+with BIOS via `scripts/test-qemu.sh --bios --share DIR`. Inside the guest:
+
+```bash
+sudo mkdir -p /mnt/host
+sudo mount -t 9p -o trans=virtio,version=9p2000.L hostshare /mnt/host
+```
+
+The live image has no clipboard agent, so use the shared directory to move
+files in and out of the test session.
+
 ## Live-session checklist
 
 Run these inside the live desktop unless noted otherwise.
@@ -136,18 +149,25 @@ Run these inside the live desktop unless noted otherwise.
 
 ### Signed [soraos] repository and hosted mirror
 
+The live medium starts with no pacman sync databases (`pacman-init` only loads
+the keyrings), so sync databases must be fetched before repository queries.
+
 - [ ] `pacman-key --list-keys` includes the **SoraOS Test Repository** key.
-- [ ] `pacman -Sl soraos` lists all twelve packages.
 - [ ] `sudo pacman -Syy` exits 0 without a keyring or signature error.
+- [ ] `pacman -Sl soraos` lists all twelve packages (before the first `-Syy`
+      this warns that `core`, `extra`, and `soraos` do not exist yet).
 - [ ] `/etc/pacman.conf` contains `[soraos]` with
       `SigLevel = Required DatabaseOptional` and
       `Include = /etc/pacman.d/soraos-mirrorlist`.
 - [ ] `cat /etc/pacman.d/soraos-mirrorlist` shows the HTTPS mirror first and
       `file:///opt/soraos/repo/$arch` second.
 - [ ] `curl -fsSI https://mochi-sora.github.io/SoraOfficialWebsite/repo/x86_64/soraos.db`
-      returns `200`.
+      returns `200` (GitHub Pages can lag a few minutes after `make publish`;
+      retry before treating a 404 as a failure).
 - [ ] `pacman -Qi soraos-release` reports the `soraos` repository.
-- [ ] `pacman -Qkk soraos-branding` reports no altered files.
+- [ ] `pacman -Qkk soraos-branding` reports only `/etc/motd` and
+      `/etc/plasmalogin.conf` as altered: the live setup rewrites those two for
+      the live session. All other files in the package must match.
 - [ ] `pacman -Qo /usr/share/wallpapers/SoraOS/metadata.json` and
       `pacman -Qo /etc/skel/.config/kdeglobals` both report `soraos-branding`.
 - [ ] `pacman -Qo /usr/share/soraos/os-release` reports `soraos-release`, and
@@ -211,8 +231,15 @@ Run these inside the live desktop unless noted otherwise.
 - [ ] Writing a file to `$HOME` works (CoW space is 4 GiB).
 - [ ] `journalctl --no-pager -b -p err` has no SoraOS-induced errors.
 - [ ] In QEMU, a failed `systemd-loop@...-sr0.service` is expected: systemd-dissect
-      scans the emulated CD-ROM and finds no partitions.
+      scans the emulated CD-ROM and finds no partitions. The journal shows
+      `Failed to start Attach File ... to Loopback Block Device` and
+      `no suitable partitions found`; both are normal for the live ISO in QEMU.
+- [ ] With `make run-share`, a file written to `/mnt/host` in the guest appears
+      in `out/share` on the host, and a file placed in `out/share` appears in
+      `/mnt/host`.
 - [ ] Rebooting returns to a clean live session (no stored users or files).
+      Use `make run-share` or a plain QEMU command for this check: `run_archiso`
+      (used by `make run`) passes `-no-reboot`, so a guest reboot exits QEMU.
 
 ### Accessibility entry
 
@@ -350,6 +377,10 @@ fallback.
 | Bridge fails its smoke suite on `websockets` 17 | re-check the upstream guard and the bridge smoke output before widening the pin |
 | Speech entry: `Unable to locate executable '/usr/local/bin/livecd-sound': Permission denied` | `mkarchiso` does not preserve modes; list the script as `0:0:755` in `file_permissions` |
 | Speech entry: `livecd-talk` fails but the desktop is fine | QEMU without a sound card; add `-device intel-hda -device hda-duplex` or retest on hardware |
+| `Failed to create dri2 screen` / `Failed to create screen` | Mesa EGL warnings under QEMU's `virtio-vga` without virgl; harmless while apps render through llvmpipe. Retest on real hardware or boot with a GL-capable display (`virtio-vga-gl`). |
+| `journalctl: Unknown log level error` | use `-p err` (or numeric `-p 3`), not `-p error` |
+| Guest reboot exits QEMU instead of rebooting | `run_archiso` passes `-no-reboot`; use `make run-share` or a plain QEMU invocation without it |
+| `pacman -Sl` warns databases do not exist | expected before the first `sudo pacman -Syy` on the live medium |
 | No network | NetworkManager unit not enabled or firmware package missing |
 | Secure Boot rejects the ISO | expected; the live image is unsigned, and package signing does not sign the boot chain |
 | Calamares does not open from the desktop under Wayland | the launcher forces XWayland and grants root with `xhost`; check that `xorg-xhost` is installed |
