@@ -31,7 +31,7 @@ The site is deliberately **static**: plain HTML, CSS, and JavaScript with no bui
 - **Start here** — four simple ways in: SoraDesk, the agent, the OS, or a portable skill.
 - **SoraDesk** — the native desktop and mobile client (iOS and Android targets), download buttons, and a product preview.
 - **SoraAgent** — what the engine does, the installer, and links to the README.
-- **SoraOS** — the Arch-based KDE Plasma desktop with SoraAgent 0.5.5, its M3 installer, centered dock, dynamic island, and installable-system status, with links to the source and documentation.
+- **SoraOS** — the Arch-based KDE Plasma desktop with SoraAgent 0.5.6, its M3 installer, centered dock, dynamic island, and installable-system status, with links to the source and documentation.
 - **SoraSkills** — the two live Agensi skills and direct listings.
 - **Benchmarks** — the public SoraAgent scoreboard, loaded from the benchmark repository on page load. The published live result is 90.6/100 (A) on SoraAgent 0.5.4 across 15 suites, 116 runs, and 18/18 gates; the current harness is v0.12.1.
 - **Roadmap** — all ten SoraPlatform products, honestly marked live, built, or in development.
