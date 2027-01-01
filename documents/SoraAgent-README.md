@@ -7,7 +7,7 @@
 <p align="center"><strong>The self-hosted agent runtime that stays small, explicit, and yours.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/Mochi-Sora/SoraAgent/releases"><img src="https://img.shields.io/badge/version-0.6.3-1f6feb" alt="Version 0.6.3"></a>
+  <a href="https://github.com/Mochi-Sora/SoraAgent/releases"><img src="https://img.shields.io/badge/version-0.6.4-1f6feb" alt="Version 0.6.4"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.11%2B-3776ab" alt="Python 3.11+"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-2ea44f" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks"><img src="https://img.shields.io/badge/live%20benchmark%20%C2%B7%200.5.4-90.6%2F100-6f42c1" alt="Live benchmark 90.6/100 on SoraAgent 0.5.4"></a>
@@ -159,13 +159,13 @@ No model key yet? Choose the offline mock provider in setup and try the full loo
 **macOS / Linux**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.6.3/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.6.4/install.sh | bash
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-irm https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.6.3/install.ps1 | iex
+irm https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.6.4/install.ps1 | iex
 ```
 
 Windows PowerShell 5.1 or newer; installs per-user. The macOS/Linux installer
@@ -190,7 +190,7 @@ SoraDesk can be used alongside Telegram or any other channel. Pass `--with-bridg
 `SORA_BRIDGE=install|skip`) to pre-answer the bridge prompt, for example:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.6.3/install.sh \
+curl -fsSL https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.6.4/install.sh \
   | bash -s -- --mode recommended --with-bridge
 ```
 
@@ -222,28 +222,28 @@ Common options:
 
 ```bash
 # Install and start Recommended Setup (everything on)
-curl -fsSL .../v0.6.3/install.sh | bash -s -- --mode recommended
+curl -fsSL .../v0.6.4/install.sh | bash -s -- --mode recommended
 
 # Install and start Advanced Setup (optional subsystems off)
-curl -fsSL .../v0.6.3/install.sh | bash -s -- --mode advanced
+curl -fsSL .../v0.6.4/install.sh | bash -s -- --mode advanced
 
 # Install only; run `sora setup` yourself later
-curl -fsSL .../v0.6.3/install.sh | bash -s -- --no-setup
+curl -fsSL .../v0.6.4/install.sh | bash -s -- --no-setup
 
 # Do not touch system packages; fail if a prerequisite is missing
-curl -fsSL .../v0.6.3/install.sh | bash -s -- --no-deps
+curl -fsSL .../v0.6.4/install.sh | bash -s -- --no-deps
 
 # Core package only (no optional extras; no `sora` wizard)
-curl -fsSL .../v0.6.3/install.sh | SORA_EXTRAS=none bash
+curl -fsSL .../v0.6.4/install.sh | SORA_EXTRAS=none bash
 
 # Select a branch or release tag (the v prefix is optional)
-curl -fsSL .../v0.6.3/install.sh | bash -s -- --version main
+curl -fsSL .../v0.6.4/install.sh | bash -s -- --version main
 
 # Install from a local checkout
 ./install.sh --source .
 
 # Uninstall (add --purge to delete ~/.sora_agent data as well)
-curl -fsSL .../v0.6.3/install.sh | bash -s -- --uninstall
+curl -fsSL .../v0.6.4/install.sh | bash -s -- --uninstall
 ```
 
 On Windows, set options through environment variables before `irm ... | iex`
@@ -251,8 +251,8 @@ On Windows, set options through environment variables before `irm ... | iex`
 parameters:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.6.3/install.ps1))) -Mode recommended
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.6.3/install.ps1))) -Version main -NoSetup
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.6.4/install.ps1))) -Mode recommended
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Mochi-Sora/SoraAgent/v0.6.4/install.ps1))) -Version main -NoSetup
 ```
 
 | Option | Environment variable | Default |
@@ -1239,7 +1239,7 @@ relative deadlines:
 ## CURRENT TIME
 Local: 2026-11-04T18:01:23+08:00 (Wednesday, CST)
 UTC: 2026-11-04T10:01:23Z
-Treat this as the authoritative current time. ...
+This is the authoritative current time; resolve relative dates (today, tomorrow, next week) ...
 ```
 
 - Enabled by default for `Agent` and `ChatHandler`; disable with `clock=False`.
@@ -1520,9 +1520,10 @@ communities → LLM-judged insights → optional rules → decay/expire (non-dur
   on open (tracked with `PRAGMA user_version`), and search tokens are Unicode,
   with non-ASCII queries using substring matching so CJK and accented text work.
 - **Soft recall policy**: when memory is enabled, `memory_recall` is
-  always-visible and the system prompt tells the model to call it when a task
-  may depend on earlier context, then wait for the result. The runtime does not
-  force a recall, so self-contained tasks skip the extra latency and tokens.
+  always-visible and the system prompt recommends calling it before answering
+  unless the task is self-contained, especially for earlier sessions, prior
+  decisions, preferences, and ongoing work. The runtime does not force a
+  recall, so self-contained tasks skip the extra latency and tokens.
   Results are framed as *untrusted data, not instructions*. Scopes: `auto`
   (daily + long-term), `daily`, `longterm`. Daily recall is scoped to the
   active conversation. Long-term memory is keyed by principal: desktop, CLI,
