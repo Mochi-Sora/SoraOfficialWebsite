@@ -116,10 +116,9 @@
 
 ### What M2b adds
 
-> The package definitions now build `sora-agent` 0.6.0, `sora-desk` 0.3.7, and
-> `sora-desk-bridge` 0.3.7; the hosted repository and current ISO still carry
-> 0.5.5 / 0.3.1 until they are rebuilt. The versions below are the original M2b
-> integration snapshot.
+> The repository and current ISO carry `sora-agent` 0.6.3, `sora-desk` 0.3.7, and
+> `sora-desk-bridge` 0.3.7. The versions below are the original M2b integration
+> snapshot.
 
 - `sora-agent` 0.4.1, built from the upstream release source, with the OpenAI,
   CLI, PDF, and questionary dependencies supplied by Arch packages. The
@@ -186,7 +185,7 @@
     Wobbly Windows with custom jelly parameters. The Wobbly Windows stop
     thresholds are lowered to `0.0005` so a slowly returning window keeps its
     spring settle all the way to rest instead of snapping back to square.
-  - `soraos-island` 0.1.0 is a standalone Qt 6 / LayerShellQt app at the top
+  - `soraos-island` 0.1.1 is a standalone Qt 6 / LayerShellQt app at the top
     center of the primary display: an always-visible compact pill that expands
     on hover (click to pin), shows the clock in its header on every tab, and
     has an optional auto-hide-when-idle setting. It registers as the
@@ -226,13 +225,26 @@
 - `soraos-release` 0.2.0 adds the standard `%wheel` sudoers rule for installed
   users and ships the AGPL-3.0 license text; `soraos-branding` 0.2.0 adds the
   SoraOS greeter wallpaper for the installed Plasma Login Manager.
-- `sora-agent` is updated to 0.6.0, which requires Python 3.11 or newer and
-  adds the hidden `Scheduled` check-in (silent periodic self-check with a
-  read-only `calendar_list` + `memory_recall` allowlist that writes at most one
-  message into the unified conversation), live `/reasoning` effort control with
-  a config-watching provider resolver, stable Responses/Codex prompt caching
-  with encrypted reasoning replay and cached/reasoning token accounting, stable
-  session message IDs, and protocol 2.3.0 (`chat.options`, `chat.options.set`,
+- `sora-agent` is updated to 0.6.3, which requires Python 3.11 or newer and
+  makes the context state-first by default: `limits.max_turns` defaults to 1
+  (only the previous user/assistant exchange is replayed alongside the 4 KB
+  state document), and older conversation is retrieved through
+  `memory_recall` (7-day verbatim daily store plus consolidated long-term
+  memory) instead of transcript compression. Config version 1 files carrying
+  the old 40/80 turn defaults migrate to 1 on load (config version 2). 0.6.3
+  keeps 0.6.2's FTS5 index optimization in `sora-memory optimize [--vacuum]`
+  and 0.6.1's rebuilt CortexDB memory: LLM consolidation with curated memories and typed
+  entities/relations, exact/near-duplicate upsert, durable conflict records,
+  durable preference/decision/fact kinds, Louvain communities, LLM-judged
+  insights, canonical-entity recall with typed graph facts and recall
+  write-back, a shared `owner_id` principal, and idempotent legacy rebuild with
+  legacy graph cleanup. It also keeps 0.6.0's hidden `Scheduled`
+  check-in (silent periodic self-check with a read-only `calendar_list` +
+  `memory_recall` allowlist that writes at most one message into the unified
+  conversation), live `/reasoning` effort control with a config-watching
+  provider resolver, stable Responses/Codex prompt caching with encrypted
+  reasoning replay and cached/reasoning token accounting, stable session
+  message IDs, and protocol 2.3.0 (`chat.options`, `chat.options.set`,
   `chat.edit`, `chat.options.updated`, `chat.message.edited`), with 0.5.13's
   Codex OAuth scope fix and device-code/paste sign-in plus 0.5.12–0.5.8's
   provider refresh, Responses API path, hardened `web_search`, and 0.3.7
